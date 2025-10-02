@@ -1,0 +1,21 @@
+server:
+  port: 8761 # Default port for Eureka Server
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  client:
+    # Set to 'false' to prevent this Eureka server from registering itself with other Eureka servers.
+    # This is crucial for a standalone Eureka server.
+    register-with-eureka: false
+    # Set to 'false' to prevent this Eureka server from fetching the registry from other Eureka servers.
+    # This ensures it acts as the primary source of truth for clients.
+    fetch-registry: false
+    service-url:
+      # This is a fallback/default URL. Even though register-with-eureka and fetch-registry are false,
+      # a value is often expected. For a standalone server, it typically points to itself.
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost # Or the actual hostname of your server
